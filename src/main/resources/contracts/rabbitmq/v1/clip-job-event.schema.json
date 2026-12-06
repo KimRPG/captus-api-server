@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://captus.kr/schemas/clip-job-event.schema.json",
+  "title": "clip.job.event",
+  "description": "captus-pipeline → 백엔드 잡 생명주기 이벤트. RabbitMQ queue clip.job.event, correlation_id=job_id, JSON snake_case. v1 발행: accepted → chat-ready → stage(잡당 여러 개) → completed|failed. 소비자는 미지의 event_type을 무시해야 한다.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "occurred_at",
+    "job_id"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "enum": [
+        "clip.job.accepted",
+        "clip.job.chat-ready",
+        "clip.job.completed",
+        "clip.job.failed",
+        "clip.job.stage"
+      ]
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content_mode": {
+      "enum": ["VOD"],
+      "description": "요청을 되돌려준 값 — 큐만 봐도 무슨 잡인지 알 수 있게. 요청을 못 읽은 invalid_request에는 없다"
+    },
+    "video_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "요청을 되돌려준 값 — 위와 같은 이유로 invalid_request에는 없다"
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/clip"
+      },
+      "description": "completed 전용. 점수 내림차순 아님 — spike 시각 순"
+    },
+    "clip_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "message_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "chat-ready 전용. 클립 분석에 사용하기 위해 수집한 채팅 메시지 수"
+    },
+    "s3_uri": {
+      "type": "string",
+      "pattern": "^s3://",
+      "description": "chat-ready 전용. API 서버가 CHAT 분석에 사용할 Parquet 파일"
+    },
+    "platform": {
+      "enum": [
+        "chzzk",
+        "soop"
+      ],
+      "description": "chat-ready/completed 전용 — 요청을 되돌려준 값"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "chat-ready/completed 전용 — 산출물이 확정된 시각(occurred_at=이벤트 생성 시각과 구분)"
+    },
+    "broadcast": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "방송 메타 — 파이프라인이 어차피 조회하는 값이라 실어 보낸다(백엔드가 플랫폼 API를 또 부르지 않게). completed에서는 null일 수 있고 chat-ready에서는 필수.",
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "플랫폼 채널 고유 ID (치지직=해시, 숲=bj_id)"
+        },
+        "video_id": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "description": "플랫폼 영상 고유 ID"
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "카테고리 표시명(게임명 등)"
+        },
+        "concurrent_user_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "VOD는 해당 없어 항상 null"
+        },
+        "open_date_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "방송 시작 시각 (Unix epoch ms, UTC)"
+        },
+        "duration": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "영상 길이(초). 숲은 조각 합계라 소수일 수 있다"
+        },
+        "thumbnail_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "stage": {
+      "enum": [
+        "COLLECTING",
+        "PROCESSING"
+      ],
+      "description": "stage 이벤트 전용. COLLECTING=채팅 수집 중 · PROCESSING=스파이크별 STT→LLM→클립. 예전에 예약해둔 RENDERING·UPLOADING은 없앴다 — 클립 추출과 업로드가 PROCESSING과 겹쳐 돌아 '지금 그 단계'라고 말할 수 없기 때문이다."
+    },
+    "done": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "stage 이벤트 전용. **단위가 stage마다 다르다** — COLLECTING은 영상 초, PROCESSING은 스파이크 개수. 비율(done/total)만 쓰면 단위를 몰라도 되고, stage가 바뀌면 분모가 새로 잡힌다. 퍼센트·ETA는 싣지 않는다(관측값만 보내고 표시는 소비자가 정한다)."
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "stage 이벤트 전용. done과 같은 단위."
+    },
+    "clip": {
+      "$ref": "#/$defs/clip",
+      "description": "stage 이벤트 전용 — 클립이 하나 완성된 순간에만 실린다. S3에 이미 올라가 있어 사용자가 잡이 끝나기 전에 재생할 수 있다."
+    },
+    "error_code": {
+      "enum": [
+        "invalid_request",
+        "unsupported_platform",
+        "unsupported_mode",
+        "pipeline_error"
+      ],
+      "description": "failed 전용. unsupported_platform=그 플랫폼이 pipeline 실행 대상이 아님"
+    },
+    "message": {
+      "type": "string",
+      "description": "failed 전용 — 사람이 읽는 원인(최대 2000자)"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "clip.job.chat-ready"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "platform",
+          "collected_at",
+          "broadcast",
+          "message_count",
+          "s3_uri"
+        ],
+        "properties": {
+          "broadcast": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "clip.job.completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "clips",
+          "clip_count",
+          "platform",
+          "collected_at",
+          "broadcast"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "clip.job.failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error_code",
+          "message"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "clip.job.stage"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stage",
+          "done",
+          "total"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "clip": {
+      "type": "object",
+      "required": [
+        "clip_id",
+        "spike_sec",
+        "start_sec",
+        "end_sec",
+        "title"
+      ],
+      "properties": {
+        "clip_id": {
+          "type": "string",
+          "description": "잡 안에서 유일 (spike_{초})"
+        },
+        "spike_sec": {
+          "type": "number",
+          "description": "채팅 스파이크 시각(영상 기준 초)"
+        },
+        "start_sec": {
+          "type": "number"
+        },
+        "end_sec": {
+          "type": "number"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "LLM이 생성한 숏폼 제목. 이전 캐시 산출물에는 없어 null일 수 있다"
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "LLM이 생성한 클립 내용 요약. 이전 산출물에는 없어 null일 수 있다"
+        },
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        },
+        "s3_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^s3://",
+          "description": "업로드된 mp4 — 키는 clips/{video_id}_{platform}/spike_{초}.mp4. job_id는 키에 없다(채팅과 같은 규칙) — 재시도가 같은 자리를 덮어써야 쓰레기가 안 쌓이고, 키만 보면 어느 VOD인지 읽힌다. CLIP_UPLOAD=0이면 null"
+        },
+        "edit_s3_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^s3://",
+          "description": "클립 편집 메타데이터 JSON의 S3 URI. 이전 산출물에는 없어 null일 수 있다"
+        },
+        "thumbnail_s3_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^s3://",
+          "description": "클립 썸네일 jpg의 S3 URI(급증 시점 화면). 이전 산출물에는 없고 추출·업로드 실패 시 null"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

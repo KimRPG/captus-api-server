@@ -1,0 +1,433 @@
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "presets": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/preset"
+        },
+        "streamer-name": {
+          "$ref": "#/$defs/preset"
+        },
+        "caption": {
+          "$ref": "#/$defs/preset"
+        }
+      },
+      "required": [
+        "title",
+        "streamer-name",
+        "caption"
+      ],
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "main": {
+          "$ref": "#/$defs/slot"
+        },
+        "face": {
+          "$ref": "#/$defs/slot"
+        },
+        "mainWithoutFace": {
+          "$ref": "#/$defs/slot"
+        }
+      },
+      "required": [
+        "background",
+        "main",
+        "face",
+        "mainWithoutFace"
+      ],
+      "additionalProperties": false
+    },
+    "hiddenRoles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "title",
+          "streamer-name"
+        ]
+      },
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "label",
+    "presets",
+    "layout",
+    "hiddenRoles"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "place": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "fontFamily": {
+          "type": "string",
+          "enum": [
+            "SB Aggro",
+            "BM JUA",
+            "Nanum Gothic",
+            "Nanum Square",
+            "Maplestory",
+            "Mona12",
+            "Ownglyph PDH",
+            "Paperlogy",
+            "RIDIBatang",
+            "Pretendard Variable",
+            "Galmuri9"
+          ]
+        },
+        "fontWeight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "fontSizeCqh": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "lineHeight": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "shadowOffsetCqh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "shadowBlurCqh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "shadowColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "shadowOpacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "boxColor": {
+          "type": "string",
+          "pattern": "^(transparent|#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?)$"
+        },
+        "boxPadCqh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "boxRadiusCqh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "strokeColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "strokeWidthCqh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fontStyle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "normal",
+            "italic",
+            null
+          ]
+        },
+        "textDecoration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "underline",
+            null
+          ]
+        },
+        "iconSizeEm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.01
+        },
+        "iconGapEm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "accentFontFamily": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SB Aggro",
+            "BM JUA",
+            "Nanum Gothic",
+            "Nanum Square",
+            "Maplestory",
+            "Mona12",
+            "Ownglyph PDH",
+            "Paperlogy",
+            "RIDIBatang",
+            "Pretendard Variable",
+            "Galmuri9",
+            null
+          ]
+        },
+        "accentFontWeight": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "accentFontSizeCqh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "accentColor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accentShadowOffsetCqh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "accentShadowBlurCqh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "accentShadowColor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accentShadowOpacity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "accentBoxColor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(transparent|#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?)$"
+        },
+        "accentBoxPadCqh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "accentBoxRadiusCqh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "accentStrokeColor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accentStrokeWidthCqh": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "accentFontStyle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "normal",
+            "italic",
+            null
+          ]
+        },
+        "accentTextDecoration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "underline",
+            null
+          ]
+        }
+      },
+      "required": [
+        "fontFamily",
+        "fontWeight",
+        "fontSizeCqh",
+        "color",
+        "lineHeight",
+        "shadowOffsetCqh",
+        "shadowBlurCqh",
+        "shadowColor",
+        "shadowOpacity",
+        "boxColor",
+        "boxPadCqh",
+        "boxRadiusCqh",
+        "strokeColor",
+        "strokeWidthCqh",
+        "fontStyle",
+        "textDecoration",
+        "iconSizeEm",
+        "iconGapEm",
+        "accentFontFamily",
+        "accentFontWeight",
+        "accentFontSizeCqh",
+        "accentColor",
+        "accentShadowOffsetCqh",
+        "accentShadowBlurCqh",
+        "accentShadowColor",
+        "accentShadowOpacity",
+        "accentBoxColor",
+        "accentBoxPadCqh",
+        "accentBoxRadiusCqh",
+        "accentStrokeColor",
+        "accentStrokeWidthCqh",
+        "accentFontStyle",
+        "accentTextDecoration"
+      ],
+      "additionalProperties": false
+    },
+    "preset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "enum": [
+            1
+          ]
+        },
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "place",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "contain",
+            "cover"
+          ]
+        }
+      },
+      "required": [
+        "place",
+        "fit"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

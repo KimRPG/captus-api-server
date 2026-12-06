@@ -1,0 +1,169 @@
+spring:
+  application:
+    name: captus-api-server
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 31MB
+  config:
+    import:
+      - optional:classpath:application-secret.yaml
+      - optional:file:./.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/captus}
+    username: ${DB_USERNAME:captus}
+    password: ${DB_PASSWORD:captus}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations:
+      - classpath:db/migration
+      - classpath:db/postgresql/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:${RABBITMQ_BIND_ADDRESS:localhost}}
+    username: ${RABBITMQ_USERNAME:captus}
+    password: ${RABBITMQ_PASSWORD:captus}
+    # 잡 요청 발행은 브로커 confirm 으로 성공을 판정한다(CollectionJobRequestPublisher).
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+server:
+  servlet:
+    session:
+      timeout: 24h
+      cookie:
+        http-only: true
+        secure: false
+        same-site: lax
+        path: /
+
+management:
+  server:
+    address: 0.0.0.0
+    port: 9093
+  health:
+    # 브로커 장애로 API 헬스체크가 DOWN 이 되지 않게 한다 — 미발행 잡은 reconciler 가 재발행한다.
+    rabbit:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        captus.api.job.duration: true
+      minimum-expected-value:
+        captus.api.job.duration: 1s
+      maximum-expected-value:
+        captus.api.job.duration: 1h
+
+app:
+  style-template:
+    generation:
+      api-key: ${OPENAI_API_KEY:}
+  channel-monitor:
+    enabled: ${CHANNEL_MONITOR_ENABLED:true}
+    max-outstanding-jobs: ${CHANNEL_MONITOR_MAX_OUTSTANDING_JOBS:10}
+  metrics:
+    cloudwatch:
+      enabled: ${CLOUDWATCH_METRICS_ENABLED:false}
+  render:
+    internal-token: ${RENDER_INTERNAL_TOKEN:}
+    renderer-origin: ${RENDERER_ORIGIN:}
+    reconcile-interval: ${RENDER_RECONCILE_INTERVAL:30s}
+  notification:
+    webex:
+      webhook-url: ${WEBEX_COLLECTION_WEBHOOK_URL:}
+      completion-timeout: ${WEBEX_COLLECTION_COMPLETION_TIMEOUT:10m}
+  collection:
+    worker:
+      internal-token: ${CLIP_WORKER_INTERNAL_TOKEN:}
+      lease-duration: ${CLIP_WORKER_LEASE_DURATION:90s}
+      recovery-enabled: ${CLIP_WORKER_RECOVERY_ENABLED:false}
+      max-execution-attempts: ${CLIP_WORKER_MAX_EXECUTION_ATTEMPTS:3}
+    messaging:
+      reconcile-interval: ${COLLECTION_JOB_RECONCILE_INTERVAL:30s}
+      publish-retry-after: ${COLLECTION_JOB_PUBLISH_RETRY_AFTER:1m}
+      stale-job-after: ${COLLECTION_JOB_STALE_AFTER:15m}
+      max-dispatch-attempts: ${COLLECTION_JOB_MAX_DISPATCH_ATTEMPTS:10}
+      queues:
+        chat-request: ${CHAT_JOB_REQUEST_QUEUE:chat.job.request}
+        chat-event: ${CHAT_JOB_EVENT_QUEUE:chat.job.event}
+        clip-request: ${CLIP_JOB_REQUEST_QUEUE:clip.job.request}
+        clip-event: ${CLIP_JOB_EVENT_QUEUE:clip.job.event}
+        chat-analysis: ${COLLECTION_CHAT_ANALYSIS_QUEUE:collection.chat.analysis}
+        event-dlq: ${COLLECTION_JOB_EVENT_DLQ:collection.job.event.dlq}
+  object-storage:
+    bucket: captus
+    region: us-east-1
+    endpoint: http://localhost:9000
+    access-key: ${MINIO_ROOT_USER:minioadmin}
+    secret-key: ${MINIO_ROOT_PASSWORD:minioadmin}
+    path-style-access: true
+    presigned-url-expiration: 1h
+  cloudfront:
+    enabled: ${CLOUDFRONT_ENABLED:false}
+    base-url: ${CLOUDFRONT_BASE_URL:}
+    public-key-id: ${CLOUDFRONT_PUBLIC_KEY_ID:}
+    private-key-path: ${CLOUDFRONT_PRIVATE_KEY_PATH:}
+    url-expiration: ${CLOUDFRONT_URL_EXPIRATION:1h}
+  chat-analysis:
+    analysis-version: v1
+    window-seconds: 60
+  oauth:
+    frontend-origin: ${FRONTEND_ORIGIN:http://localhost:3000}
+    success-redirect-uri: ${OAUTH_SUCCESS_REDIRECT_URI:http://localhost:3000/oauth/success}
+    failure-redirect-uri: ${OAUTH_FAILURE_REDIRECT_URI:http://localhost:3000/oauth/failure}
+    chzzk:
+      client-id: ${CHZZK_CLIENT_ID:}
+      client-secret: ${CHZZK_CLIENT_SECRET:}
+      callback-uri: ${CHZZK_CALLBACK_URI:http://localhost:8080/api/auth/oauth/chzzk/callback}
+    kakao:
+      client-id: ${KAKAO_CLIENT_ID:}
+      client-secret: ${KAKAO_CLIENT_SECRET:}
+      callback-uri: ${KAKAO_CALLBACK_URI:http://localhost:8080/api/auth/oauth/kakao/callback}
+    soop:
+      client-id: ${SOOP_CLIENT_ID:}
+      client-secret: ${SOOP_CLIENT_SECRET:}
+      callback-uri: ${SOOP_CALLBACK_URI:http://localhost:8080/api/auth/oauth/soop/callback}
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+      callback-uri: ${GOOGLE_CALLBACK_URI:http://localhost:8080/api/auth/oauth/google/callback}
+
+  social:
+    success-redirect-uri: ${SOCIAL_SUCCESS_REDIRECT_URI:http://localhost:3000/settings/social}
+    failure-redirect-uri: ${SOCIAL_FAILURE_REDIRECT_URI:http://localhost:3000/settings/social}
+    token-encryption-key: ${SOCIAL_TOKEN_ENCRYPTION_KEY:}
+    providers:
+      youtube:
+        client-id: ${SOCIAL_YOUTUBE_CLIENT_ID:}
+        client-secret: ${SOCIAL_YOUTUBE_CLIENT_SECRET:}
+        callback-uri: ${SOCIAL_YOUTUBE_CALLBACK_URI:http://localhost:8080/api/social/oauth/youtube/callback}
+      instagram:
+        client-id: ${SOCIAL_INSTAGRAM_CLIENT_ID:}
+        client-secret: ${SOCIAL_INSTAGRAM_CLIENT_SECRET:}
+        callback-uri: ${SOCIAL_INSTAGRAM_CALLBACK_URI:http://localhost:8080/api/social/oauth/instagram/callback}
+      threads:
+        client-id: ${SOCIAL_THREADS_CLIENT_ID:}
+        client-secret: ${SOCIAL_THREADS_CLIENT_SECRET:}
+        callback-uri: ${SOCIAL_THREADS_CALLBACK_URI:http://localhost:8080/api/social/oauth/threads/callback}
+      tiktok:
+        client-id: ${SOCIAL_TIKTOK_CLIENT_ID:}
+        client-secret: ${SOCIAL_TIKTOK_CLIENT_SECRET:}
+        callback-uri: ${SOCIAL_TIKTOK_CALLBACK_URI:http://localhost:8080/api/social/oauth/tiktok/callback}
+      x:
+        client-id: ${SOCIAL_X_CLIENT_ID:}
+        client-secret: ${SOCIAL_X_CLIENT_SECRET:}
+        callback-uri: ${SOCIAL_X_CALLBACK_URI:http://localhost:8080/api/social/oauth/x/callback}

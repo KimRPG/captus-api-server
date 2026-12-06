@@ -1,0 +1,17 @@
+{
+  "Rules": [
+    {
+      "ID": "ExpireChatRawArchives",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "chat/"
+      },
+      "Expiration": {
+        "Days": 365
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    }
+  ]
+}

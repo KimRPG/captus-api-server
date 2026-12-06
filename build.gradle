@@ -1,0 +1,83 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.captus'
+version = '0.0.2'
+description = 'captus-api-server'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.github.ben-manes.caffeine:caffeine'
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.springframework.boot:spring-boot-flyway'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation platform('software.amazon.awssdk:bom:2.47.1')
+    implementation 'software.amazon.awssdk:s3'
+    implementation 'software.amazon.awssdk:cloudfront'
+    implementation 'software.amazon.awssdk:cloudwatch'
+    implementation 'org.apache.parquet:parquet-avro:1.17.1'
+    implementation 'org.apache.hadoop:hadoop-client-api:3.4.2'
+    compileOnly 'org.projectlombok:lombok'
+    runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly 'org.postgresql:postgresql'
+    implementation 'io.micrometer:micrometer-registry-cloudwatch2'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+    runtimeOnly 'org.apache.hadoop:hadoop-client-runtime:3.4.2'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-amqp-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'com.tngtech.archunit:archunit-junit5:1.4.2'
+    testImplementation('org.testcontainers:junit-jupiter:1.21.4') {
+        version { strictly '1.21.4' }
+    }
+    testImplementation('org.testcontainers:testcontainers:1.21.4') {
+        version { strictly '1.21.4' }
+    }
+    testImplementation('org.testcontainers:postgresql:1.21.4') {
+        version { strictly '1.21.4' }
+    }
+    testImplementation('org.testcontainers:rabbitmq:1.21.4') {
+        version { strictly '1.21.4' }
+    }
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    maxHeapSize = '1g'
+    maxParallelForks = 1
+    // Bound GC/application pools and fail promptly instead of spinning after heap exhaustion.
+    jvmArgs '-XX:ActiveProcessorCount=2', '-XX:+ExitOnOutOfMemoryError'
+    systemProperty 'spring.test.context.cache.maxSize', '8'
+    systemProperty 'WEBEX_COLLECTION_WEBHOOK_URL', ''
+    systemProperty 'app.channel-monitor.enabled', 'false'
+    systemProperty 'DB_URL', 'jdbc:tc:postgresql:17-alpine:///captus?TC_DAEMON=true'
+    systemProperty 'DB_USERNAME', 'test'
+    systemProperty 'DB_PASSWORD', 'test'
+    systemProperty 'spring.datasource.driver-class-name',
+            'org.testcontainers.jdbc.ContainerDatabaseDriver'
+    systemProperty 'spring.datasource.hikari.maximum-pool-size', '2'
+    systemProperty 'spring.datasource.hikari.minimum-idle', '0'
+}

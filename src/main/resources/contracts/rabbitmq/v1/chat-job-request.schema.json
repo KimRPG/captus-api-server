@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://captus.kr/schemas/chat-job-request.schema.json",
+  "title": "chat.job.request",
+  "description": "백엔드(api-server) → captus-pipeline 채팅 수집 잡 요청. RabbitMQ queue chat.job.request, correlation_id=job_id, JSON snake_case. 처리 완료/실패는 chat.job.event 큐로 응답된다. 클립 잡(clip.job.request)과 페이로드 모양은 같고 큐만 다르다 — 채팅 잡은 STT·LLM을 부르지 않아 비용이 0이고 수 분에 끝나므로, 수십 분짜리 클립 잡과 큐·동시 실행 슬롯을 나눈다.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "occurred_at",
+    "job_id",
+    "platform",
+    "content_mode",
+    "video_url"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "메시지 고유 id (재전송 감지용)"
+    },
+    "event_type": {
+      "type": "string",
+      "const": "chat.job.request"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "백엔드 잡 식별자(uuid 권장). 멱등키이자 모든 응답 이벤트의 상관키·AMQP correlation_id"
+    },
+    "platform": {
+      "enum": ["chzzk", "soop"]
+    },
+    "content_mode": {
+      "enum": ["VOD"],
+      "description": "VOD 채팅 수집만 처리한다."
+    },
+    "video_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "대상 VOD 링크. 예: https://chzzk.naver.com/video/13744323 또는 https://vod.sooplive.com/player/201307175. platform·content_mode가 이 링크와 실제로 맞는지 대조하며, 어긋나면 invalid_request로 거절된다."
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "chat_format": {
+          "enum": ["parquet", "csv"],
+          "default": "parquet",
+          "description": "저장 포맷"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

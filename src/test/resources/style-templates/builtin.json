@@ -1,0 +1,1632 @@
+[
+  {
+    "id": "captus-basic",
+    "version": 1,
+    "detectedFace": "remove",
+    "label": "기본",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "title-impact",
+        "version": 2,
+        "place": {
+          "x": 0.04,
+          "y": 0.15,
+          "w": 0.92,
+          "h": 0.2
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 5,
+          "color": "#FFD400",
+          "lineHeight": 1.15,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "streamer-name": {
+        "id": "streamer-name",
+        "version": 2,
+        "place": {
+          "x": 0.04,
+          "y": 0.7214,
+          "w": 0.92,
+          "h": 0.0528
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 500,
+          "fontSizeCqh": 3,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "caption-box",
+        "version": 1,
+        "place": {
+          "x": 0.05,
+          "y": 0.6096,
+          "w": 0.9,
+          "h": 0.0468
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 400,
+          "fontSizeCqh": 2.52,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "#000000",
+          "boxPadCqh": 1,
+          "boxRadiusCqh": 0.7
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.37,
+          "w": 1,
+          "h": 0.31640625
+        },
+        "fit": "contain"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.385,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "minimal",
+    "version": 2,
+    "detectedFace": "remove",
+    "label": "미니멀",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "minimal-title",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.29,
+          "w": 0.88,
+          "h": 0.07
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 3,
+          "color": "#FFFFFF",
+          "lineHeight": 1.25,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "streamer-name": {
+        "id": "minimal-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.7,
+          "w": 0.92,
+          "h": 0.035
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 400,
+          "fontSizeCqh": 2.2,
+          "color": "#9E9E9E",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "minimal-caption",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.62,
+          "w": 0.88,
+          "h": 0.05
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 500,
+          "fontSizeCqh": 2.4,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "#00000099",
+          "boxPadCqh": 0.5,
+          "boxRadiusCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.37,
+          "w": 1,
+          "h": 0.31640625
+        },
+        "fit": "contain"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.385,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "name-focus",
+    "version": 2,
+    "detectedFace": "remove",
+    "label": "이름 강조",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "name-focus-title",
+        "version": 3,
+        "place": {
+          "x": 0.04,
+          "y": 0.15,
+          "w": 0.92,
+          "h": 0.2
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 4.4,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentColor": "#FFE600"
+        }
+      },
+      "streamer-name": {
+        "id": "name-focus-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.71,
+          "w": 0.92,
+          "h": 0.07
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 5,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "name-focus-caption",
+        "version": 3,
+        "place": {
+          "x": 0.05,
+          "y": 0.6,
+          "w": 0.9,
+          "h": 0.06
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 700,
+          "fontSizeCqh": 3.2,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.37,
+          "w": 1,
+          "h": 0.31640625
+        },
+        "fit": "contain"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.385,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "zoom-center",
+    "version": 2,
+    "detectedFace": "remove",
+    "label": "확대 화면",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "zoom-center-title",
+        "version": 2,
+        "place": {
+          "x": 0.04,
+          "y": 0.11,
+          "w": 0.92,
+          "h": 0.17
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 4.6,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentColor": "#FFE14D"
+        }
+      },
+      "streamer-name": {
+        "id": "zoom-center-name",
+        "version": 2,
+        "place": {
+          "x": 0.04,
+          "y": 0.775,
+          "w": 0.92,
+          "h": 0.05
+        },
+        "style": {
+          "fontFamily": "Pretendard Variable",
+          "fontWeight": 700,
+          "fontSizeCqh": 3.2,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "zoom-center-caption",
+        "version": 3,
+        "place": {
+          "x": 0.05,
+          "y": 0.64,
+          "w": 0.9,
+          "h": 0.08
+        },
+        "style": {
+          "fontFamily": "Pretendard Variable",
+          "fontWeight": 900,
+          "fontSizeCqh": 3.8,
+          "color": "#FFE14D",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.3,
+          "w": 1,
+          "h": 0.45
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.315,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "facecam-split",
+    "version": 1,
+    "detectedFace": "add",
+    "label": "캠 위·게임 아래",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "facecam-split-title",
+        "version": 1,
+        "place": {
+          "x": 0.08,
+          "y": 0.045,
+          "w": 0.84,
+          "h": 0.08
+        },
+        "style": {
+          "fontFamily": "BM JUA",
+          "fontWeight": 400,
+          "fontSizeCqh": 3.6,
+          "color": "#111111",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "#FFFFFF",
+          "boxPadCqh": 0.8,
+          "boxRadiusCqh": 0.6
+        }
+      },
+      "streamer-name": {
+        "id": "facecam-split-name",
+        "version": 2,
+        "place": {
+          "x": 0.05,
+          "y": 0.76,
+          "w": 0.9,
+          "h": 0.05
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 3,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "facecam-split-caption",
+        "version": 2,
+        "place": {
+          "x": 0.06,
+          "y": 0.35,
+          "w": 0.88,
+          "h": 0.1
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 5,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.4,
+          "w": 1,
+          "h": 0.6
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 0.4
+        },
+        "fit": "cover"
+      },
+      "mainWithoutFace": {
+        "place": {
+          "x": 0,
+          "y": 0.14,
+          "w": 1,
+          "h": 0.86
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "game-top",
+    "version": 1,
+    "detectedFace": "add",
+    "label": "게임 위·캠 아래",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "game-top-title",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.02,
+          "w": 0.92,
+          "h": 0.095
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4,
+          "color": "#FFFFFF",
+          "lineHeight": 1.15,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "streamer-name": {
+        "id": "game-top-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.12,
+          "w": 0.92,
+          "h": 0.035
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 2.4,
+          "color": "#CCCCCC",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "game-top-caption",
+        "version": 1,
+        "place": {
+          "x": 0.05,
+          "y": 0.565,
+          "w": 0.9,
+          "h": 0.09
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 3.4,
+          "color": "#FFE14D",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.16,
+          "w": 1,
+          "h": 0.45
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0,
+          "y": 0.61,
+          "w": 1,
+          "h": 0.31
+        },
+        "fit": "cover"
+      },
+      "mainWithoutFace": {
+        "place": {
+          "x": 0,
+          "y": 0.16,
+          "w": 1,
+          "h": 0.76
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "game-cam-overlay",
+    "version": 2,
+    "detectedFace": "add",
+    "label": "캠 오버레이",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "game-cam-overlay-title",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.025,
+          "w": 0.92,
+          "h": 0.11
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 900,
+          "fontSizeCqh": 4.6,
+          "color": "#FFFFFF",
+          "lineHeight": 1.15,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentColor": "#FFE600"
+        }
+      },
+      "streamer-name": {
+        "id": "game-cam-overlay-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.875,
+          "w": 0.92,
+          "h": 0.04
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 2.4,
+          "color": "#BDBDBD",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "game-cam-overlay-caption",
+        "version": 1,
+        "place": {
+          "x": 0.05,
+          "y": 0.6,
+          "w": 0.9,
+          "h": 0.09
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 3.6,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.35
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.14,
+          "w": 1,
+          "h": 0.72
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.63,
+          "y": 0.663125,
+          "w": 0.35,
+          "h": 0.196875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "fullscreen",
+    "version": 2,
+    "detectedFace": "remove",
+    "label": "꽉 찬 화면",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "fullscreen-title",
+        "version": 3,
+        "place": {
+          "x": 0.04,
+          "y": 0.07,
+          "w": 0.92,
+          "h": 0.15
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 4.4,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "#00000099",
+          "boxPadCqh": 0.8,
+          "boxRadiusCqh": 0.6
+        }
+      },
+      "streamer-name": {
+        "id": "fullscreen-name",
+        "version": 3,
+        "place": {
+          "x": 0.05,
+          "y": 0.74,
+          "w": 0.9,
+          "h": 0.05
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 500,
+          "fontSizeCqh": 3,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "#00000099",
+          "boxPadCqh": 0.6,
+          "boxRadiusCqh": 0.5
+        }
+      },
+      "caption": {
+        "id": "fullscreen-caption",
+        "version": 3,
+        "place": {
+          "x": 0.08,
+          "y": 0.6,
+          "w": 0.84,
+          "h": 0.1
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4.2,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.35
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.66,
+          "y": 0.25,
+          "w": 0.3,
+          "h": 0.094921875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "anime-title",
+    "version": 1,
+    "detectedFace": "remove",
+    "label": "애니 타이틀",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "anime-title-title",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.05,
+          "w": 0.92,
+          "h": 0.14
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 500,
+          "fontSizeCqh": 2.8,
+          "color": "#FFFFFF",
+          "lineHeight": 1.25,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentFontWeight": 900,
+          "accentFontSizeCqh": 5.2
+        }
+      },
+      "streamer-name": {
+        "id": "anime-title-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.815,
+          "w": 0.92,
+          "h": 0.045
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 3,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "anime-title-caption",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.66,
+          "w": 0.88,
+          "h": 0.09
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 700,
+          "fontSizeCqh": 3.2,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.21,
+          "w": 1,
+          "h": 0.58
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.225,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "talk-compact",
+    "version": 2,
+    "detectedFace": "remove",
+    "label": "컴팩트 토크",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "talk-compact-title",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.02,
+          "w": 0.92,
+          "h": 0.085
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4.2,
+          "color": "#FFFFFF",
+          "lineHeight": 1.15,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "streamer-name": {
+        "id": "talk-compact-name",
+        "version": 2,
+        "place": {
+          "x": 0.04,
+          "y": 0.8,
+          "w": 0.92,
+          "h": 0.05
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 2.8,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "talk-compact-caption",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.64,
+          "w": 0.88,
+          "h": 0.1
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 700,
+          "fontSizeCqh": 3.4,
+          "color": "#FFFFFF",
+          "lineHeight": 1.25,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.11,
+          "w": 1,
+          "h": 0.67
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.125,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "story-card",
+    "version": 1,
+    "detectedFace": "remove",
+    "label": "썰 카드",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "story-card-title",
+        "version": 1,
+        "place": {
+          "x": 0.05,
+          "y": 0.03,
+          "w": 0.9,
+          "h": 0.17
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4.6,
+          "color": "#FFFFFF",
+          "lineHeight": 1.25,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0.3
+        }
+      },
+      "streamer-name": {
+        "id": "story-card-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.785,
+          "w": 0.92,
+          "h": 0.07
+        },
+        "style": {
+          "fontFamily": "SB Aggro",
+          "fontWeight": 700,
+          "fontSizeCqh": 4,
+          "color": "#FFFFFF",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "story-card-caption",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.655,
+          "w": 0.88,
+          "h": 0.09
+        },
+        "style": {
+          "fontFamily": "BM JUA",
+          "fontWeight": 400,
+          "fontSizeCqh": 3.8,
+          "color": "#FFD43B",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.35
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.215,
+          "w": 1,
+          "h": 0.55
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.225,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "material-focus",
+    "version": 2,
+    "detectedFace": "remove",
+    "label": "자료 집중",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "material-focus-title",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.03,
+          "w": 0.92,
+          "h": 0.16
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4.8,
+          "color": "#FFFFFF",
+          "lineHeight": 1.15,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "streamer-name": {
+        "id": "material-focus-name",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.78,
+          "w": 0.92,
+          "h": 0.04
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 500,
+          "fontSizeCqh": 2.2,
+          "color": "#A3A3A3",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "material-focus-caption",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.69,
+          "w": 0.88,
+          "h": 0.06
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 500,
+          "fontSizeCqh": 2.6,
+          "color": "#FFFFFF",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "#000000CC",
+          "boxPadCqh": 0.6,
+          "boxRadiusCqh": 0.3
+        }
+      }
+    },
+    "layout": {
+      "background": "#000000",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.2,
+          "w": 1,
+          "h": 0.56
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.21,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "variety-white",
+    "version": 1,
+    "detectedFace": "remove",
+    "label": "예능 화이트",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "variety-white-title",
+        "version": 1,
+        "place": {
+          "x": 0.04,
+          "y": 0.035,
+          "w": 0.92,
+          "h": 0.12
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4.2,
+          "color": "#111111",
+          "lineHeight": 1.25,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentBoxColor": "#FFF15C",
+          "accentBoxPadCqh": 0.4,
+          "accentBoxRadiusCqh": 0
+        }
+      },
+      "streamer-name": {
+        "id": "variety-white-name",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.16,
+          "w": 0.88,
+          "h": 0.03
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 2.2,
+          "color": "#8A8A8A",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "variety-white-caption",
+        "version": 1,
+        "place": {
+          "x": 0.05,
+          "y": 0.64,
+          "w": 0.9,
+          "h": 0.09
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 3.6,
+          "color": "#FFE600",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "strokeColor": "#000000",
+          "strokeWidthCqh": 0.35
+        }
+      }
+    },
+    "layout": {
+      "background": "#FFFFFF",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.2,
+          "w": 1,
+          "h": 0.56
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.215,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "pastel-card",
+    "version": 1,
+    "detectedFace": "remove",
+    "label": "파스텔 카드",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "pastel-card-title",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.04,
+          "w": 0.88,
+          "h": 0.11
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 4.2,
+          "color": "#1F2547",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentColor": "#D9577A"
+        }
+      },
+      "streamer-name": {
+        "id": "pastel-card-name",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.155,
+          "w": 0.88,
+          "h": 0.03
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 600,
+          "fontSizeCqh": 2.2,
+          "color": "#B0738A",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "pastel-card-caption",
+        "version": 1,
+        "place": {
+          "x": 0.06,
+          "y": 0.69,
+          "w": 0.88,
+          "h": 0.09
+        },
+        "style": {
+          "fontFamily": "Paperlogy",
+          "fontWeight": 800,
+          "fontSizeCqh": 3.6,
+          "color": "#1F2547",
+          "lineHeight": 1.2,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      }
+    },
+    "layout": {
+      "background": "#FCE8EE",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.2,
+          "w": 1,
+          "h": 0.31640625
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.33,
+          "y": 0.55,
+          "w": 0.34,
+          "h": 0.10757812500000001
+        },
+        "fit": "cover"
+      },
+      "mainWithoutFace": {
+        "place": {
+          "x": 0,
+          "y": 0.2,
+          "w": 1,
+          "h": 0.45
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  {
+    "id": "serif-paper",
+    "version": 1,
+    "detectedFace": "remove",
+    "label": "명조 한지",
+    "aspect": {
+      "width": 9,
+      "height": 16
+    },
+    "presets": {
+      "title": {
+        "id": "serif-paper-title",
+        "version": 1,
+        "place": {
+          "x": 0.08,
+          "y": 0.06,
+          "w": 0.84,
+          "h": 0.15
+        },
+        "style": {
+          "fontFamily": "RIDIBatang",
+          "fontWeight": 400,
+          "fontSizeCqh": 4,
+          "color": "#2A251E",
+          "lineHeight": 1.35,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0,
+          "accentColor": "#A23B2A"
+        }
+      },
+      "streamer-name": {
+        "id": "serif-paper-name",
+        "version": 1,
+        "place": {
+          "x": 0.08,
+          "y": 0.215,
+          "w": 0.84,
+          "h": 0.035
+        },
+        "style": {
+          "fontFamily": "RIDIBatang",
+          "fontWeight": 400,
+          "fontSizeCqh": 2.2,
+          "color": "#8C7B62",
+          "lineHeight": 1.3,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      },
+      "caption": {
+        "id": "serif-paper-caption",
+        "version": 1,
+        "place": {
+          "x": 0.08,
+          "y": 0.66,
+          "w": 0.84,
+          "h": 0.1
+        },
+        "style": {
+          "fontFamily": "RIDIBatang",
+          "fontWeight": 400,
+          "fontSizeCqh": 3.2,
+          "color": "#2A251E",
+          "lineHeight": 1.45,
+          "shadowOffsetCqh": 0,
+          "shadowBlurCqh": 0,
+          "shadowColor": "#000000",
+          "shadowOpacity": 0,
+          "boxColor": "transparent",
+          "boxPadCqh": 0,
+          "boxRadiusCqh": 0
+        }
+      }
+    },
+    "layout": {
+      "background": "#EDE4D3",
+      "main": {
+        "place": {
+          "x": 0,
+          "y": 0.27,
+          "w": 1,
+          "h": 0.36
+        },
+        "fit": "cover"
+      },
+      "face": {
+        "place": {
+          "x": 0.71,
+          "y": 0.285,
+          "w": 0.27,
+          "h": 0.0854296875
+        },
+        "fit": "cover"
+      }
+    }
+  }
+]

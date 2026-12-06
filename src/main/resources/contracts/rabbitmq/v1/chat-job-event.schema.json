@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://captus.kr/schemas/chat-job-event.schema.json",
+  "title": "chat.job.event",
+  "description": "captus-pipeline → 백엔드 채팅 잡 생명주기 이벤트. RabbitMQ queue chat.job.event, correlation_id=job_id, JSON snake_case. v1 발행: accepted → stage(잡당 여러 개) → completed|failed. 봉투(event_id·schema_version·occurred_at·job_id·content_mode·video_url)와 error_code는 clip.job.event와 동일하고, completed 본문만 다르다(클립 목록 대신 메시지 수·저장 위치).",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "occurred_at",
+    "job_id"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "enum": [
+        "chat.job.accepted",
+        "chat.job.completed",
+        "chat.job.failed",
+        "chat.job.stage"
+      ]
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content_mode": {
+      "enum": ["VOD"],
+      "description": "요청을 되돌려준 값. 요청을 못 읽은 invalid_request에는 없다"
+    },
+    "video_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "요청을 되돌려준 값 — 위와 같은 이유로 invalid_request에는 없다"
+    },
+    "message_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "completed 전용. 수집된 채팅 메시지 수. 이미 받아둔 채팅을 재사용한 잡도 실제 개수를 센다(null은 파일이 손상돼 셀 수 없었던 예외적인 경우뿐)"
+    },
+    "s3_uri": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^s3://",
+      "description": "completed 전용. 업로드된 채팅 파일 — 키는 chat/{video_id}_{platform}.{parquet,csv}로 결정적이라 재실행 시 같은 키를 덮어쓴다. job_id가 키에 없는 것은 채팅이 방송 종료 후 불변인 원본이라 VOD당 한 벌이면 충분하기 때문이다. CHAT_UPLOAD=0이면 null(로컬 확인용)"
+    },
+    "platform": {
+      "enum": [
+        "chzzk",
+        "soop"
+      ],
+      "description": "completed 전용 — 요청을 되돌려준 값"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "completed 전용 — 산출물이 확정된 시각(occurred_at=이벤트 생성 시각과 구분)"
+    },
+    "broadcast": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "방송 메타 — 파이프라인이 어차피 조회하는 값이라 실어 보낸다(백엔드가 플랫폼 API를 또 부르지 않게). 조회 실패(삭제·비공개)면 null. completed 전용.",
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "플랫폼 채널 고유 ID (치지직=해시, 숲=bj_id)"
+        },
+        "video_id": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "description": "플랫폼 영상 고유 ID"
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "카테고리 표시명(게임명 등)"
+        },
+        "concurrent_user_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "VOD는 해당 없어 항상 null"
+        },
+        "open_date_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "방송 시작 시각 (Unix epoch ms, UTC)"
+        },
+        "duration": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "영상 길이(초). 숲은 조각 합계라 소수일 수 있다"
+        },
+        "thumbnail_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "stage": {
+      "enum": [
+        "COLLECTING"
+      ],
+      "description": "stage 이벤트 전용. COLLECTING=채팅 수집 중. 채팅 잡은 이 단계 하나뿐이다(클립 잡에는 PROCESSING이 더 있다)."
+    },
+    "done": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "stage 이벤트 전용. **단위가 stage마다 다르다** — COLLECTING은 영상 초, PROCESSING은 스파이크 개수. 비율(done/total)만 쓰면 단위를 몰라도 되고, stage가 바뀌면 분모가 새로 잡힌다. 퍼센트·ETA는 싣지 않는다(관측값만 보내고 표시는 소비자가 정한다)."
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "stage 이벤트 전용. done과 같은 단위."
+    },
+    "error_code": {
+      "enum": [
+        "invalid_request",
+        "unsupported_platform",
+        "unsupported_mode",
+        "pipeline_error"
+      ],
+      "description": "failed 전용. unsupported_platform=그 플랫폼 채팅 수집이 pipeline에 아직 배선되지 않음"
+    },
+    "message": {
+      "type": "string",
+      "description": "failed 전용 — 사람이 읽는 원인(최대 2000자)"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "chat.job.completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "message_count",
+          "s3_uri",
+          "platform",
+          "collected_at",
+          "broadcast"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "chat.job.failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error_code",
+          "message"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "chat.job.stage"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stage",
+          "done",
+          "total"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

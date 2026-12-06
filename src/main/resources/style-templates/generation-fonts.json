@@ -1,0 +1,109 @@
+[
+  {
+    "family": "SB Aggro",
+    "label": "어그로체",
+    "weights": [
+      300,
+      500,
+      700
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "BM JUA",
+    "label": "주아체",
+    "weights": [
+      400
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Nanum Gothic",
+    "label": "나눔고딕",
+    "weights": [
+      300,
+      400,
+      700,
+      800
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Nanum Square",
+    "label": "나눔스퀘어",
+    "weights": [
+      300,
+      400,
+      700,
+      800
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Maplestory",
+    "label": "넥슨 메이플스토리",
+    "weights": [
+      300,
+      700
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Mona12",
+    "label": "Mona12",
+    "weights": [
+      400,
+      700
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Ownglyph PDH",
+    "label": "온글잎 박다현체",
+    "weights": [
+      400
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Paperlogy",
+    "label": "페이퍼로지",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "RIDIBatang",
+    "label": "리디바탕",
+    "weights": [
+      400
+    ],
+    "weightRange": []
+  },
+  {
+    "family": "Pretendard Variable",
+    "label": "프리텐다드",
+    "weights": [],
+    "weightRange": [
+      45,
+      920
+    ]
+  },
+  {
+    "family": "Galmuri9",
+    "label": "갈무리9",
+    "weights": [
+      400
+    ],
+    "weightRange": []
+  }
+]

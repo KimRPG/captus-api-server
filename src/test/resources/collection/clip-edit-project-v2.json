@@ -1,0 +1,263 @@
+{
+  "version": 2,
+  "document": {
+    "version": 2,
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
+    "durationMs": 7000,
+    "assets": {
+      "clip": {
+        "id": "clip",
+        "kind": "video",
+        "label": "\uc6d0\ubcf8 \uc601\uc0c1",
+        "durationMs": 20000,
+        "width": 1920,
+        "height": 1080,
+        "streamerRegion": {
+          "x": 1440,
+          "y": 540,
+          "w": 480,
+          "h": 540
+        }
+      },
+      "platform-chzzk": {
+        "id": "platform-chzzk",
+        "kind": "image",
+        "label": "CHZZK",
+        "width": 24,
+        "height": 24
+      }
+    },
+    "transcripts": {
+      "speech": {
+        "id": "speech",
+        "assetId": "clip",
+        "cues": [
+          {
+            "id": "cue-1",
+            "startMs": 2000,
+            "endMs": 3000,
+            "text": "First caption"
+          },
+          {
+            "id": "cue-2",
+            "startMs": 6000,
+            "endMs": 7000,
+            "text": "Outside selected cuts"
+          },
+          {
+            "id": "cue-3",
+            "startMs": 11000,
+            "endMs": 12000,
+            "text": "Second caption"
+          }
+        ]
+      }
+    },
+    "tracks": [
+      {
+        "id": "main",
+        "kind": "video",
+        "label": "\uc6d0\ubcf8 \uc601\uc0c1",
+        "locked": false,
+        "hidden": false,
+        "clips": [
+          {
+            "id": "main-1",
+            "kind": "video",
+            "assetId": "clip",
+            "startMs": 0,
+            "durationMs": 3000,
+            "sourceInMs": 2000,
+            "place": {
+              "x": 0.0,
+              "y": 0.37,
+              "w": 1.0,
+              "h": 0.31640625
+            },
+            "opacity": 1,
+            "gain": 1
+          },
+          {
+            "id": "main-2",
+            "kind": "video",
+            "assetId": "clip",
+            "startMs": 3000,
+            "durationMs": 4000,
+            "sourceInMs": 10000,
+            "place": {
+              "x": 0.0,
+              "y": 0.37,
+              "w": 1.0,
+              "h": 0.31640625
+            },
+            "opacity": 1,
+            "gain": 1
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "kind": "text",
+        "label": "\uc81c\ubaa9",
+        "locked": false,
+        "hidden": false,
+        "clips": [
+          {
+            "id": "title-1",
+            "kind": "text",
+            "role": "title",
+            "text": "Example title\nSecond line",
+            "startMs": 0,
+            "durationMs": 7000,
+            "appearance": {
+              "preset": {
+                "id": "title-impact",
+                "version": 2,
+                "place": {
+                  "x": 0.04,
+                  "y": 0.15,
+                  "w": 0.92,
+                  "h": 0.2
+                },
+                "style": {
+                  "fontFamily": "Paperlogy",
+                  "fontWeight": 800,
+                  "fontSizeCqh": 5,
+                  "color": "#FFD400",
+                  "lineHeight": 1.15,
+                  "shadowOffsetCqh": 0,
+                  "shadowBlurCqh": 0,
+                  "shadowColor": "#000000",
+                  "shadowOpacity": 0,
+                  "boxColor": "transparent",
+                  "boxPadCqh": 0,
+                  "boxRadiusCqh": 0
+                }
+              },
+              "overrides": {
+                "place": {
+                  "x": 0.04,
+                  "y": 0.1925,
+                  "w": 0.92,
+                  "h": 0.115
+                },
+                "style": {
+                  "fontSizeCqh": 5.0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "streamer",
+        "kind": "text",
+        "label": "\uc2a4\ud2b8\ub9ac\uba38 \uc774\ub984",
+        "locked": false,
+        "hidden": false,
+        "clips": [
+          {
+            "id": "name-1",
+            "kind": "text",
+            "role": "streamer-name",
+            "text": "Streamer",
+            "startMs": 0,
+            "durationMs": 7000,
+            "appearance": {
+              "preset": {
+                "id": "streamer-name",
+                "version": 2,
+                "place": {
+                  "x": 0.04,
+                  "y": 0.7214,
+                  "w": 0.92,
+                  "h": 0.0528
+                },
+                "style": {
+                  "fontFamily": "Paperlogy",
+                  "fontWeight": 500,
+                  "fontSizeCqh": 3,
+                  "color": "#FFFFFF",
+                  "lineHeight": 1.2,
+                  "shadowOffsetCqh": 0,
+                  "shadowBlurCqh": 0,
+                  "shadowColor": "#000000",
+                  "shadowOpacity": 0,
+                  "boxColor": "transparent",
+                  "boxPadCqh": 0,
+                  "boxRadiusCqh": 0
+                }
+              },
+              "overrides": {
+                "place": {
+                  "x": 0.04,
+                  "y": 0.72140625,
+                  "w": 0.92,
+                  "h": 0.0528
+                }
+              }
+            },
+            "icons": [
+              "platform-chzzk"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "captions",
+        "kind": "caption",
+        "label": "\uc790\ub9c9",
+        "locked": false,
+        "hidden": false,
+        "transcriptId": "speech",
+        "sourceClipIds": [
+          "main-1",
+          "main-2"
+        ],
+        "appearance": {
+          "preset": {
+            "id": "caption-box",
+            "version": 1,
+            "place": {
+              "x": 0.05,
+              "y": 0.6096,
+              "w": 0.9,
+              "h": 0.0468
+            },
+            "style": {
+              "fontFamily": "Paperlogy",
+              "fontWeight": 400,
+              "fontSizeCqh": 2.52,
+              "color": "#FFFFFF",
+              "lineHeight": 1.3,
+              "shadowOffsetCqh": 0,
+              "shadowBlurCqh": 0,
+              "shadowColor": "#000000",
+              "shadowOpacity": 0,
+              "boxColor": "#000000",
+              "boxPadCqh": 1,
+              "boxRadiusCqh": 0.7
+            }
+          },
+          "overrides": {
+            "place": {
+              "x": 0.05,
+              "y": 0.6096,
+              "w": 0.9,
+              "h": 0.04680000000000001
+            }
+          }
+        },
+        "cueOverrides": {}
+      }
+    ]
+  },
+  "mediaSources": {
+    "clip": "spike_1.mp4",
+    "platform-chzzk": "/platform/chzzk.svg"
+  }
+}
